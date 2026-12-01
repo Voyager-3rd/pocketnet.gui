@@ -45,6 +45,21 @@
 		    }
 		}, 
         {
+		    "id": "fffrrreee.club",
+		    "version": "1.0.0",
+		    "scope": "fffrrreee.club",
+		    "cantdelete": true,
+		    "develop": true,
+		    "install": true,
+		    "name": "fffrrreee",
+		    "grantedPermissions": [],
+		    "includeinsearch": true,
+		    "includeminiapps": true,
+		    "store": {
+		        "g": true
+		    }
+		}, 
+        {
 		    "id": "app.pocketnet.docs",
 		    "version": "1.0.0",
 		    "scope": "docs.pocketnet.app",
