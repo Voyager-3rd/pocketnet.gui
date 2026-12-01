@@ -2,10 +2,12 @@
     "name": "pocketnet",
     "project": "Bastyon",
 
-    "version": "0.9.139",
+    "version": "0.9.144",
     "versionsuffix": "0",
-    "cordovaversion": "1.8.139",
-    "cordovaversioncode": "1801390",
+    "cordovaversion": "1.8.144",
+
+    "cordovaversioncode": "1801440",
+
 
     "description": "Bastyon desktop application",
     "author": "Pocketnet Community <support@pocketnet.app>",
@@ -14,6 +16,9 @@
     "main": "main.js",
     "repository": "github:pocketnetapp/pocketnet.gui",
     "scripts": {
+        "test": "node --test \"tests/**/*.test.js\"",
+        "test:live": "node --test \"tests/**/*.live.js\"",
+        "local-node-cors": "node scripts/local-node-cors-relay.js",
         "start": "electron . --development",
         "startinspect": "electron . --development --inspect=9229",
         "start:test": "electron . --development --test",
@@ -35,10 +40,14 @@
         "minimize:cordova:store": "node minimize.js -prodaction=true -vendor=30069 -path=/pocketnet/ -project=Bastyon -composetemplates=true -store=true",
         "minimize:cordova:gfree": "node minimize.js -prodaction=true -vendor=30069 -path=/pocketnet/ -project=Bastyon -composetemplates=true -gfree=true",
         "minimize:cordova:test": "node minimize.js -prodaction=true -test=true -vendor=30069 -path=/pocketnet/ -project=Bastyon -composetemplates=true",
+        "check:android": "npm run minimize:cordova:store && cd cordova && (cordova platform rm android || echo android platform not installed) && node -e \"require('fs').rmSync('plugins',{recursive:true,force:true})\" && npm run android-add && npm run android-run",
+        "check:ios": "npm run minimize:cordova:store && cd cordova && (cordova platform rm ios || echo ios platform not installed) && node -e \"require('fs').rmSync('plugins',{recursive:true,force:true})\" && npm run ios-add && npm run ios-run",
         "minimize:bastyon": "node minimize.js -prodaction=true -vendor=30069 -path=/ -project=Bastyon",
         "minimize:bastyon:papp": "node minimize.js -prodaction=true -vendor=30069 -path=/ -project=BastyonPapp",
         "minimize:bastyon:test": "node minimize.js -prodaction=true -vendor=30069 -test=true -path=/ -project=Bastyon",
-        "dev:bastyon": "node minimize.js -prodaction=false -path=/ -project=Bastyon",
+        "build:frontend": "node scripts/build-frontend.js",
+        "build:frontend:test": "node scripts/build-frontend.js --test",
+        "dev:bastyon": "node minimize.js -prodaction=false -path=/pocketnet/ -project=Bastyon",
         "dev:bastyon:store": "node minimize.js -prodaction=false -path=/pocketnet/ -project=Bastyon -silentupdate=true",
         "dev:bastyon:win7": "npm run setup:win7 && node minimize.js -prodaction=false -path=/pocketnet/ -project=Bastyon -win7=true",
         "dev:bastyon:test": "node minimize.js -prodaction=false -test=true -path=/ -project=Bastyon",
@@ -52,7 +61,7 @@
         "@types/grunt": "^0.4.31",
         "babel-plugin-remove-use-strict": "^1.0.1",
         "electron": "^39.2.6",
-        "electron-builder": "^25.1.8",
+        "electron-builder": "^26.17.0",
         "electron-builder-notarize": "^1.5.1",
         "electron-notarize": "",
         "grunt": "^1.6.1",
@@ -64,6 +73,7 @@
     "dependencies": {
         "@seald-io/nedb": "^4.0.4",
         "arch": "^2.2.0",
+        "archiver": "^5.3.2",
         "auto-launch": "^5.0.5",
         "axios": "^1.6.5",
         "check-disk-space": "^3.3.0",
@@ -81,6 +91,7 @@
         "express": "^4.17.1",
         "express-useragent": "^1.0.15",
         "express-ws": "^4.0.0",
+        "extract-zip": "^1.7.0",
         "ffbinaries": "^1.1.5",
         "firebase-admin": "^12.0.0",
         "fluent-ffmpeg": "^2.1.2",
@@ -167,6 +178,10 @@
                 {
                     "from": "tor/macos-${arch}/",
                     "to": "tor"
+                },
+                {
+                    "from": "tor/tor-assets/",
+                    "to": "tor-assets"
                 }
             ],
             "binaries": [
@@ -179,10 +194,9 @@
             "icon": "res/electron/icons/mac/icon.icns",
             "extendInfo": "bastyon",
             "hardenedRuntime": true,
+            "x64ArchFiles": "Contents/Resources/app.asar.unpacked/node_modules/node-notifier/vendor/**",
             "entitlements": "./node_modules/electron-builder-notarize/entitlements.mac.inherit.plist",
-            "notarize": {
-                "teamId": "Y5JW9JU787"
-            }
+            "notarize": true
         },
         "linux": {
             "target": [
@@ -200,6 +214,10 @@
                 {
                     "from": "tor/linux/",
                     "to": "tor"
+                },
+                {
+                    "from": "tor/tor-assets/",
+                    "to": "tor-assets"
                 }
             ],
             "artifactName": "${productName}Setup.${ext}",
@@ -207,7 +225,9 @@
             "executableName": "bastyon",
             "description": "Revolutionary anti-censorship decentralized publishing and social platform. Based on blockchain technology, running on computers worldwide without central control. Self-policed by users with good reputation, protecting your privacy.",
             "desktop": {
-                "StartupWMClass": "pocketnet"
+                "entry": {
+                    "StartupWMClass": "pocketnet"
+                }
             }
         },
         "appImage": {
@@ -223,6 +243,10 @@
                 {
                     "from": "tor/windows/",
                     "to": "tor"
+                },
+                {
+                    "from": "tor/tor-assets/",
+                    "to": "tor-assets"
                 }
             ],
             "icon": "res/electron/icons/win/icon.ico"

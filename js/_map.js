@@ -90,6 +90,18 @@ __map =  {
 		{path : "js/broadcaster.js", babelify : true},
 		{path : "js/lib/client/system16.js", babelify : true},
 		{path : "js/lib/client/monetization.js", babelify : true},
+		{path : "js/lib/client/localnode/transport.js", babelify : true},
+		{path : "js/lib/client/localnode/util.js", babelify : true},
+		{path : "js/lib/client/localnode/constants.js", babelify : true},
+		{path : "js/lib/client/localnode/seeds.js", babelify : true},
+		{path : "js/lib/client/localnode/node.js", babelify : true},
+		{path : "js/lib/client/localnode/store.js", babelify : true},
+		{path : "js/lib/client/localnode/manager.js", babelify : true},
+		{path : "js/lib/client/localnode/rpc-allowlist.js", babelify : true},
+		{path : "js/lib/client/localnode/cache.js", babelify : true},
+		{path : "js/lib/client/localnode/peertube.js", babelify : true},
+		{path : "js/lib/client/localnode/rpc-scenarios.js", babelify : true},
+		{path : "js/lib/client/localnode/index.js", babelify : true},
 		{path : "js/lib/client/api.js", babelify : true},
 		{path : "js/lib/client/resoursesdb.js", babelify : true},
 		{path : "js/kit.js", babelify : true},
@@ -122,6 +134,7 @@ __map =  {
 		{path : "js/peertube.js", babelify : true},
 		{path : "js/lib/apps/index.js", babelify : true},
 		{path : "js/lib/external/index.min.js"},
+		{path : "js/pinlock.js", babelify : true},
 
 		{path : "js/satolist.js", babelify : true},
 		"js/bastyonCalls/bastyonCalls.min.js",
@@ -220,6 +233,7 @@ __map =  {
 		{ c : 'post', n : 'preshell'},
 		{ c : 'commentBanner', n : 'index' },
 		{ c : 'updatenotifier', n : 'index' },
+		{ c : 'pinlock', n : 'index' },
 		{ c : 'registration', n : 'index' },
 		{ c : 'test', n : 'options' },
 		{ c : 'test', n : 'icon' },
@@ -1124,6 +1138,14 @@ __map =  {
 		add : insertingfunc
 	},
 
+	collection : {
+		uri : "collection",
+		href : "collection",
+		add : insertingfunc,
+		anonimus : true,
+		exportcss : true,
+	},
+
 	newcollection : {
 		uri : "newcollection",
 		href : "newcollection",
@@ -1306,6 +1328,14 @@ __map =  {
 	updatenotifier : {
 		uri : "updatenotifier",
 		href : "updatenotifier",
+		add : insertingfunc,
+		anonimus : true,
+		exportcss : true,
+	},
+
+	pinlock : {
+		uri : "pinlock",
+		href : "pinlock",
 		add : insertingfunc,
 		anonimus : true,
 		exportcss : true,
