@@ -45,13 +45,13 @@
 		    }
 		}, 
         {
-		    "id": "fffrrreee.club",
+		    "id": "liftwork.pro",
 		    "version": "1.0.0",
 		    "scope": "localhost:5173",
 		    "cantdelete": true,
 		    "develop": true,
 		    "install": true,
-		    "name": "fffrrreee",
+		    "name": "liftwork",
 		    "grantedPermissions": [],
 		    "includeinsearch": true,
 		    "includeminiapps": true,
